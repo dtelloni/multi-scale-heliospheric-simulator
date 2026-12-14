@@ -11,8 +11,8 @@ import matplotlib.cm as cm
 from app import (
     AU_TO_KM,
     ALFVEN_CONV,
-    DEFAULT_SHIELD_R_AU,
-    DEFAULT_SHIELD_LON_DEG,
+    DEFAULT_R_AU,
+    DEFAULT__LON_DEG,
     default_config,
     run_simulation,
     theoretical_zeta_q,
@@ -46,7 +46,7 @@ def lagged_corr(x, y, max_lag_pts):
 
 def run_verification_suite():
     print("=" * 78)
-    print("SHIELD MULTISCALE MODEL - NUMERICAL VERIFICATION BENCHMARKS")
+    print("MULTISCALE HELIOSPHERIC MODEL - NUMERICAL VERIFICATION BENCHMARKS")
     print("=" * 78)
     results = {}
 
@@ -297,8 +297,8 @@ def generate_paper_figures(audit_results):
     ax1.plot(0, 1.0, "o", markersize=8, color="blue", label="Earth")
     for i in range(9):
         ax1.plot(
-            np.radians(DEFAULT_SHIELD_LON_DEG[i]),
-            DEFAULT_SHIELD_R_AU[i],
+            np.radians(DEFAULT_LON_DEG[i]),
+            DEFAULT_R_AU[i],
             "D",
             markersize=6,
             color=colors9[i],

@@ -1317,7 +1317,7 @@ def main():
         sim_day = st.sidebar.slider("Mission day (orbit position)", 1, int(len(orbit_data)), 1)
     else:
         sim_day = 1
-        st.sidebar.caption("9-node ecliptic configuration")
+        st.sidebar.caption("Default 9-node ecliptic configuration")
 
     r_probes = [float(orbit_data[sim_day - 1, 1 + 2 * i]) for i in range(num_probes)]
     lon_probes = [float(orbit_data[sim_day - 1, 2 + 2 * i]) for i in range(num_probes)]

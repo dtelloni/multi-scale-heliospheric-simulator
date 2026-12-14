@@ -1,4 +1,4 @@
-# SHIELD Multi-Scale Heliospheric Simulator
+# Multi-Scale Heliospheric Simulator
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899569.svg)](https://doi.org/10.5281/zenodo.24899569)
 

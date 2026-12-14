@@ -19,8 +19,8 @@ ALFVEN_CONV = 1e-12 / np.sqrt(MU_0 * M_P * 1e6)
 BETA_CONV = (2.0 * MU_0 * K_B * 1e6) / 1e-18
 
 # Default 9-node ecliptic constellation used when no external orbit file is present
-DEFAULT_SHIELD_R_AU = [1.12, 1.10, 1.03, 0.93, 0.85, 0.85, 0.93, 1.03, 1.10]
-DEFAULT_SHIELD_LON_DEG = [0.00, 350.82, 344.62, 344.71, 353.34, 6.66, 15.29, 15.38, 9.18]
+DEFAULT_R_AU = [1.12, 1.10, 1.03, 0.93, 0.85, 0.85, 0.93, 1.03, 1.10]
+DEFAULT_LON_DEG = [0.00, 350.82, 344.62, 344.71, 353.34, 6.66, 15.29, 15.38, 9.18]
 
 
 # ===================================
@@ -390,9 +390,9 @@ def calculate_probe_metrics(
 def default_config(r_probes=None, lon_probes=None, lat_probes=None):
     """Default simulation parameter dictionary at 1 au."""
     if r_probes is None:
-        r_probes = list(DEFAULT_SHIELD_R_AU)
+        r_probes = list(DEFAULT_R_AU)
     if lon_probes is None:
-        lon_probes = list(DEFAULT_SHIELD_LON_DEG)
+        lon_probes = list(DEFAULT_LON_DEG)
     if lat_probes is None:
         lat_probes = [0.0] * len(r_probes)
 
@@ -1267,18 +1267,18 @@ def plot_mag_compressibility(ax, f, mag_comp, title, mean_comp=None):
 def main():
     import streamlit as st
 
-    st.set_page_config(page_title="SHIELD Multi-Scale Heliospheric Model", layout="wide")
+    st.set_page_config(page_title="Multi-Scale Heliospheric Model", layout="wide")
 
     @st.cache_data
     def load_orbit_data():
         try:
-            data = np.loadtxt("shield_9_constellation_orbits.txt", skiprows=1)
+            data = np.loadtxt("orbit.txt", skiprows=1)
             if data.ndim == 1:
                 data = data[None, :]
             return data, True
         except FileNotFoundError:
             row = [1.0]
-            for r, lon in zip(DEFAULT_SHIELD_R_AU, DEFAULT_SHIELD_LON_DEG):
+            for r, lon in zip(DEFAULT_R_AU, DEFAULT_LON_DEG):
                 row.extend([r, lon])
             return np.array([row]), False
 
@@ -1291,7 +1291,7 @@ def main():
     if app_page == "Help & Documentation":
         st.title("Help & Documentation")
         st.markdown(r"""
-        ### SHIELD Multi-Scale Heliospheric Simulator
+        ### Multi-Scale Heliospheric Simulator
         This application generates synthetic multi-point solar wind time series by coupling
         analytical large-scale heliospheric structures (Parker spiral, localized CIR compression,
         pressure-balanced HCS/HPS, and expanding 3D Lundquist CMEs with curved fronts) with a
@@ -1513,7 +1513,7 @@ def main():
         "hcs_si_offset_h": hcs_si_offset_h,
     })
 
-    st.title("SHIELD Multi-Scale Heliospheric Simulator")
+    st.title("Multi-Scale Heliospheric Simulator")
     st.markdown(
         r"Generates synthetic multi-point solar wind time series coupling analytical large-scale "
         r"heliospheric structures (Parker spiral, CIRs, HCS/HPS, expanding 3D Lundquist CMEs) with "
@@ -1767,7 +1767,7 @@ def main():
                 out_arr = np.column_stack(cols)
                 legend = "\n".join(f" {k+1}: {name}" for k, name in enumerate(headers))
                 header_txt = (
-                    f"SHIELD Synthetic Heliospheric Model - Export\n"
+                    f"Synthetic Heliospheric Model - Export\n"
                     f"Node: {p_idx+1} | r = {r_probes[p_idx]:.2f} au | lon = {lon_probes[p_idx]:.2f} deg\n"
                     f"Master seed: {used_seed}\n"
                     f"{'-'*50}\nColumns:\n{legend}"
@@ -1777,7 +1777,7 @@ def main():
                 st.download_button(
                     label=f"Download txt ({out_arr.shape[1]} columns)",
                     data=buf.getvalue(),
-                    file_name=f"shield_node_{p_idx+1}_{r_probes[p_idx]:.2f}au.txt",
+                    file_name=f"Node_{p_idx+1}_{r_probes[p_idx]:.2f}au.txt",
                     mime="text/plain",
                 )
 

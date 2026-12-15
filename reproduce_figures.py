@@ -12,7 +12,7 @@ from app import (
     AU_TO_KM,
     ALFVEN_CONV,
     DEFAULT_R_AU,
-    DEFAULT__LON_DEG,
+    DEFAULT_LON_DEG,
     default_config,
     run_simulation,
     theoretical_zeta_q,

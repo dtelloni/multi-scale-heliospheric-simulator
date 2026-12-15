@@ -24,7 +24,7 @@ Interactive web interface (no installation required):
 
 ```bash
 git clone https://github.com/dtelloni/multi-scale-heliospheric-simulator.git
-cd shield
+cd multi-scale-heliospheric-simulator
 pip install -r requirements.txt
 ```
 

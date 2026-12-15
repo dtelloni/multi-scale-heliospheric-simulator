@@ -5,7 +5,7 @@
 Modular synthetic generator for multi-point inner-heliosphere solar wind time series. The framework couples analytical representations of large-scale heliospheric structures with stationary multifractal turbulence confined to the inertial range ($\tau \le T_{\mathrm{break}}$) and radial advective inter-node correlation.
 
 Interactive web interface (no installation required):
-[https://shield-multi-scale-model.streamlit.app/](https://shield-multi-scale-model.streamlit.app/)
+[https://multi-scale-heliospheric-simulator.streamlit.app/](https://multi-scale-heliospheric-simulator.streamlit.app/)
 
 ## Model components
 
@@ -23,7 +23,7 @@ Interactive web interface (no installation required):
 ## Quick start
 
 ```bash
-git clone https://github.com/dtelloni/shield.git
+git clone https://github.com/dtelloni/multi-scale-heliospheric-simulator.git
 cd shield
 pip install -r requirements.txt
 ```
